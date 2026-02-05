@@ -1,0 +1,13 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up ThemeProvider, renders the header, hero section, upload section, video gallery, footer, and toast notifications.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including listing videos, fetching metadata, uploading videos, deleting videos, and updating processing status with proper cache invalidation.",
+  "frontend/src/components/Header.tsx": "Application header with branding (logo, title) and theme toggle button for switching between light and dark modes.",
+  "frontend/src/components/Footer.tsx": "Footer component displaying copyright notice with heart icon and caffeine.ai attribution link.",
+  "frontend/src/components/Hero.tsx": "Hero section showcasing the app's main features with gradient title, feature cards for auto detection, voice styles, perfect sync, and easy export.",
+  "frontend/src/components/UploadSection.tsx": "Video upload interface with drag-and-drop support, file validation, voice style selector using enum values, upload progress tracking, and integration with backend upload mutation.",
+  "frontend/src/components/VoiceStyleSelector.tsx": "Voice customization component with radio groups for selecting gender, voice characteristics, and accent using proper enum values from the backend interface.",
+  "frontend/src/components/VideoGallery.tsx": "Video management interface with tabs for filtering videos by ProcessingStatus enum values (all, completed, processing, failed) and displaying them in a responsive grid.",
+  "frontend/src/components/VideoCard.tsx": "Individual video card component displaying metadata, processing status using enum values, voice style badges, download button for completed videos, and delete functionality with confirmation dialog.",
+  "frontend/src/index.css": "Global styles with OKLCH color system defining anime-inspired purple/magenta gradient colors for both light and dark modes with custom design tokens.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with anime-themed color tokens (anime-primary, anime-secondary, anime-accent) mapped to CSS variables for consistent theming."
+}
