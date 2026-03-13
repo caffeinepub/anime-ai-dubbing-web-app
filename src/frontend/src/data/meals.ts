@@ -1,0 +1,465 @@
+export type MealType = "breakfast" | "lunch" | "dinner" | "snack";
+export type Difficulty = "easy" | "medium" | "hard";
+export type DietaryTag =
+  | "vegetarian"
+  | "vegan"
+  | "gluten-free"
+  | "dairy-free"
+  | "no-pork"
+  | "keto"
+  | "halal";
+
+export interface Meal {
+  id: string;
+  name: string;
+  type: MealType;
+  protein: number;
+  calories: number;
+  difficulty: Difficulty;
+  prepTime: string;
+  description: string;
+  ingredients: string[];
+  steps: string[];
+  dietaryTags: DietaryTag[];
+  emoji: string;
+}
+
+export const MEALS: Meal[] = [
+  // BREAKFAST
+  {
+    id: "greek-yogurt-parfait",
+    name: "Greek Yogurt Parfait",
+    type: "breakfast",
+    protein: 20,
+    calories: 350,
+    difficulty: "easy",
+    prepTime: "5 min",
+    description:
+      "Creamy Greek yogurt layered with crunchy granola and fresh berries — a protein-packed start to any morning.",
+    ingredients: ["greek yogurt", "granola", "berries", "honey"],
+    steps: [
+      "Add ¾ cup of Greek yogurt into a glass or bowl.",
+      "Spoon a layer of granola over the yogurt.",
+      "Add a generous handful of fresh or frozen berries on top.",
+      "Drizzle 1 teaspoon of honey over everything.",
+      "Optional: repeat layers for a taller parfait. Serve immediately.",
+    ],
+    dietaryTags: ["vegetarian", "gluten-free", "halal"],
+    emoji: "🫙",
+  },
+  {
+    id: "egg-white-omelette",
+    name: "Egg White Omelette",
+    type: "breakfast",
+    protein: 25,
+    calories: 200,
+    difficulty: "easy",
+    prepTime: "10 min",
+    description:
+      "Light and fluffy egg white omelette packed with colorful veggies and melted cheese.",
+    ingredients: ["eggs", "spinach", "bell pepper", "onion", "cheese"],
+    steps: [
+      "Separate 4 egg whites into a bowl, whisk until frothy and season with salt and pepper.",
+      "Dice ¼ bell pepper and ¼ onion into small pieces.",
+      "Heat a non-stick pan over medium heat with a spray of cooking oil.",
+      "Sauté the peppers and onion for 2 minutes until softened, then add a handful of spinach and cook 1 more minute.",
+      "Pour the egg whites over the veggies, tilt the pan to spread evenly.",
+      "Once the edges set (about 2–3 min), sprinkle cheese on one half, fold the omelette in half, and slide onto a plate.",
+    ],
+    dietaryTags: ["vegetarian", "keto", "halal", "gluten-free"],
+    emoji: "🥚",
+  },
+  {
+    id: "protein-pancakes",
+    name: "Protein Pancakes",
+    type: "breakfast",
+    protein: 30,
+    calories: 400,
+    difficulty: "medium",
+    prepTime: "15 min",
+    description:
+      "Fluffy banana-oat pancakes boosted with protein powder — a fitness-approved weekend breakfast.",
+    ingredients: ["oats", "eggs", "banana", "protein powder", "milk"],
+    steps: [
+      "Blend ½ cup oats, 1 scoop protein powder, 1 banana, 2 eggs, and ¼ cup milk until smooth.",
+      "Let the batter rest for 2 minutes to thicken slightly.",
+      "Heat a non-stick skillet over medium-low heat, lightly greased.",
+      "Pour ¼ cup of batter per pancake, cook 2–3 minutes until bubbles form on surface.",
+      "Flip and cook another 1–2 minutes until golden.",
+      "Stack and serve with Greek yogurt, berries, or a drizzle of honey.",
+    ],
+    dietaryTags: ["vegetarian", "dairy-free", "halal"],
+    emoji: "🥞",
+  },
+  {
+    id: "smoked-salmon-bagel",
+    name: "Smoked Salmon Bagel",
+    type: "breakfast",
+    protein: 28,
+    calories: 420,
+    difficulty: "easy",
+    prepTime: "5 min",
+    description:
+      "Classic deli-style bagel topped with silky smoked salmon, cream cheese, and briny capers.",
+    ingredients: [
+      "bagel",
+      "smoked salmon",
+      "cream cheese",
+      "cucumber",
+      "capers",
+    ],
+    steps: [
+      "Slice the bagel in half and toast to your liking.",
+      "Spread a generous layer of cream cheese on each half.",
+      "Layer thin slices of cucumber on the bottom half.",
+      "Drape smoked salmon slices over the cucumber.",
+      "Sprinkle capers on top, add a squeeze of lemon if available, and close the bagel.",
+    ],
+    dietaryTags: ["no-pork", "halal"],
+    emoji: "🥯",
+  },
+  // LUNCH
+  {
+    id: "grilled-chicken-salad",
+    name: "Grilled Chicken Salad",
+    type: "lunch",
+    protein: 40,
+    calories: 450,
+    difficulty: "easy",
+    prepTime: "20 min",
+    description:
+      "Juicy grilled chicken breast over crisp romaine with a bright lemon-olive oil dressing.",
+    ingredients: [
+      "chicken breast",
+      "lettuce",
+      "tomato",
+      "cucumber",
+      "olive oil",
+      "lemon",
+    ],
+    steps: [
+      "Season chicken breast with salt, pepper, and garlic powder.",
+      "Grill or pan-sear over medium-high heat, 6–7 minutes per side, until cooked through (165°F).",
+      "Let rest 5 minutes, then slice against the grain.",
+      "Chop lettuce, tomato, and cucumber and arrange in a large bowl.",
+      "Whisk 2 tbsp olive oil with juice of half a lemon, salt, and pepper.",
+      "Top salad with chicken slices and drizzle with dressing.",
+    ],
+    dietaryTags: ["gluten-free", "dairy-free", "no-pork", "keto", "halal"],
+    emoji: "🥗",
+  },
+  {
+    id: "tuna-quinoa-bowl",
+    name: "Tuna Quinoa Bowl",
+    type: "lunch",
+    protein: 38,
+    calories: 500,
+    difficulty: "easy",
+    prepTime: "15 min",
+    description:
+      "Protein double-punch: flaky tuna and hearty quinoa over a bed of spinach and tomatoes.",
+    ingredients: [
+      "canned tuna",
+      "quinoa",
+      "spinach",
+      "cherry tomatoes",
+      "olive oil",
+    ],
+    steps: [
+      "Cook ½ cup quinoa according to package (2:1 water ratio, ~12 min).",
+      "While quinoa cooks, drain and flake canned tuna.",
+      "Halve cherry tomatoes. Wash a large handful of spinach.",
+      "Fluff cooked quinoa and let cool slightly.",
+      "Assemble: spinach base, quinoa, tuna, and cherry tomatoes.",
+      "Drizzle with olive oil, a squeeze of lemon, salt, and cracked pepper.",
+    ],
+    dietaryTags: ["gluten-free", "dairy-free", "no-pork", "halal"],
+    emoji: "🐟",
+  },
+  {
+    id: "turkey-wrap",
+    name: "Turkey & Cheese Wrap",
+    type: "lunch",
+    protein: 35,
+    calories: 480,
+    difficulty: "easy",
+    prepTime: "10 min",
+    description:
+      "A satisfying deli-style wrap stuffed with lean turkey, fresh greens, and sharp cheese.",
+    ingredients: [
+      "turkey breast",
+      "tortilla",
+      "lettuce",
+      "tomato",
+      "mustard",
+      "cheese",
+    ],
+    steps: [
+      "Lay a large flour tortilla flat on a clean surface.",
+      "Spread mustard evenly over the tortilla.",
+      "Layer sliced turkey breast across the center.",
+      "Add shredded lettuce, sliced tomato, and cheese slices.",
+      "Fold in the sides, then roll tightly from the bottom up.",
+      "Cut diagonally in half and serve with a side of fruit or chips.",
+    ],
+    dietaryTags: ["no-pork", "halal"],
+    emoji: "🌯",
+  },
+  {
+    id: "lentil-soup",
+    name: "Hearty Lentil Soup",
+    type: "lunch",
+    protein: 22,
+    calories: 380,
+    difficulty: "medium",
+    prepTime: "35 min",
+    description:
+      "Earthy red lentil soup with warm cumin and bright tomatoes — warming, filling, and incredibly nutritious.",
+    ingredients: [
+      "lentils",
+      "onion",
+      "garlic",
+      "carrot",
+      "tomatoes",
+      "cumin",
+      "chicken broth",
+    ],
+    steps: [
+      "Dice 1 onion, 2 garlic cloves, and 2 carrots.",
+      "Sauté onion and carrot in a pot with 1 tbsp olive oil over medium heat for 5 minutes.",
+      "Add garlic and 1 tsp cumin, cook 1 minute until fragrant.",
+      "Add 1 cup red lentils, 1 can diced tomatoes, and 4 cups broth. Bring to a boil.",
+      "Reduce heat, cover, and simmer 20–25 minutes until lentils are soft.",
+      "Blend half the soup for a creamy texture (optional). Season with salt and pepper.",
+    ],
+    dietaryTags: [
+      "vegetarian",
+      "vegan",
+      "gluten-free",
+      "dairy-free",
+      "no-pork",
+      "halal",
+    ],
+    emoji: "🍲",
+  },
+  // DINNER
+  {
+    id: "baked-salmon",
+    name: "Baked Garlic Herb Salmon",
+    type: "dinner",
+    protein: 46,
+    calories: 520,
+    difficulty: "medium",
+    prepTime: "25 min",
+    description:
+      "Flaky salmon fillet baked to perfection with garlic, lemon, and fresh dill. Simple, elegant, packed with omega-3s.",
+    ingredients: ["salmon", "garlic", "lemon", "olive oil", "dill", "butter"],
+    steps: [
+      "Preheat oven to 400°F (200°C). Line a baking sheet with foil.",
+      "Place salmon fillet skin-side down on the prepared baking sheet.",
+      "Mix 2 tbsp softened butter, 3 minced garlic cloves, juice of half a lemon, and fresh dill.",
+      "Spread the garlic-herb butter over the top of the salmon.",
+      "Bake for 12–15 minutes until the salmon flakes easily with a fork.",
+      "Garnish with lemon slices and fresh dill. Serve with vegetables or rice.",
+    ],
+    dietaryTags: ["gluten-free", "no-pork", "keto", "halal"],
+    emoji: "🐟",
+  },
+  {
+    id: "beef-stir-fry",
+    name: "Beef & Broccoli Stir Fry",
+    type: "dinner",
+    protein: 42,
+    calories: 550,
+    difficulty: "medium",
+    prepTime: "20 min",
+    description:
+      "Tender beef sirloin and crisp broccoli tossed in savory ginger-garlic soy sauce over steamed rice.",
+    ingredients: [
+      "beef sirloin",
+      "broccoli",
+      "bell pepper",
+      "soy sauce",
+      "garlic",
+      "ginger",
+      "rice",
+    ],
+    steps: [
+      "Cook rice according to package instructions. Slice beef sirloin thinly against the grain.",
+      "Marinate beef in 2 tbsp soy sauce, 1 tsp cornstarch, and a pinch of sugar for 10 minutes.",
+      "Heat a wok or large skillet over high heat until smoking. Add 1 tbsp oil.",
+      "Sear beef in a single layer for 1–2 minutes per side. Remove and set aside.",
+      "Add broccoli and bell pepper to the wok, stir-fry 3–4 minutes. Add minced garlic and grated ginger.",
+      "Return beef to the wok, add remaining soy sauce and a splash of water. Toss everything together and serve over rice.",
+    ],
+    dietaryTags: ["no-pork", "dairy-free", "halal"],
+    emoji: "🥩",
+  },
+  {
+    id: "chicken-tikka-masala",
+    name: "Chicken Tikka Masala",
+    type: "dinner",
+    protein: 44,
+    calories: 600,
+    difficulty: "hard",
+    prepTime: "45 min",
+    description:
+      "Rich, velvety tomato-cream curry with tender spiced chicken — restaurant quality at home.",
+    ingredients: [
+      "chicken breast",
+      "tomatoes",
+      "heavy cream",
+      "onion",
+      "garlic",
+      "ginger",
+      "spices",
+    ],
+    steps: [
+      "Cube chicken and marinate in yogurt, 1 tsp each: cumin, coriander, turmeric, garam masala, and salt for 30 min.",
+      "Grill or broil chicken at 450°F for 10–12 minutes until charred at the edges. Set aside.",
+      "In a large pot, sauté diced onion in oil until golden (8 min). Add minced garlic and grated ginger.",
+      "Add 1 can crushed tomatoes, ½ tsp each: cumin, coriander, paprika, garam masala. Simmer 10 minutes.",
+      "Blend the sauce smooth (optional). Stir in ½ cup heavy cream and the grilled chicken.",
+      "Simmer 5 more minutes. Season to taste. Serve with naan or basmati rice, garnished with cilantro.",
+    ],
+    dietaryTags: ["no-pork", "gluten-free", "halal"],
+    emoji: "🍛",
+  },
+  {
+    id: "shrimp-quinoa",
+    name: "Garlic Shrimp & Quinoa",
+    type: "dinner",
+    protein: 36,
+    calories: 480,
+    difficulty: "medium",
+    prepTime: "25 min",
+    description:
+      "Succulent garlic-lemon shrimp over fluffy quinoa with wilted spinach and roasted cherry tomatoes.",
+    ingredients: [
+      "shrimp",
+      "quinoa",
+      "spinach",
+      "garlic",
+      "olive oil",
+      "lemon",
+      "cherry tomatoes",
+    ],
+    steps: [
+      "Cook ¾ cup quinoa (2:1 water, 12 min). Peel and devein shrimp, season with salt and pepper.",
+      "Halve cherry tomatoes and roast at 400°F for 15 minutes until caramelized.",
+      "Heat 2 tbsp olive oil in a skillet over medium-high. Add 4 minced garlic cloves, sauté 30 seconds.",
+      "Add shrimp in a single layer. Cook 1–2 minutes per side until pink and curled.",
+      "Add spinach to the pan, toss until just wilted. Squeeze lemon juice over everything.",
+      "Plate quinoa, top with shrimp, spinach, and roasted tomatoes.",
+    ],
+    dietaryTags: ["gluten-free", "dairy-free", "no-pork", "keto", "halal"],
+    emoji: "🦐",
+  },
+  // SNACKS
+  {
+    id: "cottage-cheese-bowl",
+    name: "Tropical Cottage Cheese Bowl",
+    type: "snack",
+    protein: 18,
+    calories: 200,
+    difficulty: "easy",
+    prepTime: "3 min",
+    description:
+      "Creamy cottage cheese with sweet pineapple chunks and a honey drizzle — a high-protein snack in minutes.",
+    ingredients: ["cottage cheese", "pineapple", "honey"],
+    steps: [
+      "Scoop ¾ cup cottage cheese into a bowl.",
+      "Add ¼ cup fresh or canned pineapple chunks on top.",
+      "Drizzle 1 teaspoon of honey over everything.",
+      "Optional: sprinkle a pinch of cinnamon or top with granola for crunch.",
+    ],
+    dietaryTags: ["vegetarian", "gluten-free", "no-pork", "halal"],
+    emoji: "🍍",
+  },
+  {
+    id: "hard-boiled-eggs",
+    name: "Hard Boiled Eggs",
+    type: "snack",
+    protein: 12,
+    calories: 150,
+    difficulty: "easy",
+    prepTime: "12 min",
+    description:
+      "The ultimate portable high-protein snack. Perfect hard-boiled eggs every single time.",
+    ingredients: ["eggs"],
+    steps: [
+      "Place eggs in a single layer in a saucepan. Cover with cold water by 1 inch.",
+      "Bring water to a full rolling boil over medium-high heat.",
+      "Once boiling, reduce to a gentle boil and cook for 10–12 minutes.",
+      "Transfer eggs immediately to a bowl of ice water to stop cooking.",
+      "Let sit 5 minutes, then peel and season with salt and pepper.",
+      "Store unpeeled eggs in the fridge for up to 1 week.",
+    ],
+    dietaryTags: [
+      "vegetarian",
+      "vegetarian",
+      "gluten-free",
+      "dairy-free",
+      "no-pork",
+      "keto",
+      "halal",
+    ],
+    emoji: "🥚",
+  },
+  {
+    id: "edamame",
+    name: "Salted Edamame",
+    type: "snack",
+    protein: 17,
+    calories: 190,
+    difficulty: "easy",
+    prepTime: "5 min",
+    description:
+      "Bright green edamame pods with flaky sea salt — a plant-based protein snack that never gets old.",
+    ingredients: ["edamame", "salt"],
+    steps: [
+      "Bring a pot of salted water to a boil.",
+      "Add frozen or fresh edamame pods.",
+      "Boil for 3–5 minutes until tender and bright green.",
+      "Drain and run under cold water to stop cooking.",
+      "Toss with flaky sea salt and serve warm or at room temperature.",
+    ],
+    dietaryTags: [
+      "vegetarian",
+      "vegan",
+      "gluten-free",
+      "dairy-free",
+      "no-pork",
+      "halal",
+    ],
+    emoji: "🫘",
+  },
+  {
+    id: "pb-protein-balls",
+    name: "Peanut Butter Protein Balls",
+    type: "snack",
+    protein: 15,
+    calories: 280,
+    difficulty: "easy",
+    prepTime: "15 min",
+    description:
+      "No-bake oat and peanut butter energy balls with dark chocolate chips — meal prep friendly and addictive.",
+    ingredients: [
+      "oats",
+      "peanut butter",
+      "honey",
+      "protein powder",
+      "dark chocolate chips",
+    ],
+    steps: [
+      "In a large bowl, combine 1 cup rolled oats, ½ cup peanut butter, ¼ cup honey, and 1 scoop protein powder.",
+      "Mix thoroughly until a sticky dough forms. If too wet, add more oats.",
+      "Fold in 3 tbsp dark chocolate chips.",
+      "Refrigerate the mixture for 15–30 minutes to firm up.",
+      "Roll into 12–15 balls using your hands.",
+      "Store in an airtight container in the fridge for up to 1 week.",
+    ],
+    dietaryTags: ["vegetarian", "dairy-free", "halal"],
+    emoji: "🟤",
+  },
+];

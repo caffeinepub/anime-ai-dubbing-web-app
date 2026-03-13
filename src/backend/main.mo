@@ -1,14 +1,15 @@
 import MixinStorage "blob-storage/Mixin";
-import Storage "blob-storage/Storage";
 import Map "mo:core/Map";
-import List "mo:core/List";
-import Order "mo:core/Order";
-import Iter "mo:core/Iter";
-import Runtime "mo:core/Runtime";
-import Array "mo:core/Array";
-import Principal "mo:core/Principal";
 import Text "mo:core/Text";
+import Array "mo:core/Array";
+import List "mo:core/List";
+import Iter "mo:core/Iter";
 import Time "mo:core/Time";
+import Order "mo:core/Order";
+import Runtime "mo:core/Runtime";
+import Storage "blob-storage/Storage";
+
+
 
 actor {
   include MixinStorage();
@@ -26,7 +27,7 @@ actor {
   };
 
   type VoiceStyle = {
-    gender : Gender;
+    gender : ?Gender;
     characteristics : VoiceCharacteristic;
     accent : Accent;
   };
@@ -71,6 +72,20 @@ actor {
     };
   };
 
+  // Normalize Voice Style (Backend should not handle UI logic for defaults, only persistence and normalization)
+  func normalizeVoiceStyle(voiceStyle : VoiceStyle) : VoiceStyle {
+    let normalizedCharacteristics = switch (voiceStyle.gender, voiceStyle.characteristics) {
+      case (?_gender, #neutral) { #neutral };
+      case (null, _) { #neutral };
+      case (?_gender, characteristic) { characteristic };
+    };
+
+    {
+      voiceStyle with
+      characteristics = normalizedCharacteristics;
+    };
+  };
+
   // Video Upload
   public shared ({ caller }) func uploadVideo(
     fileName : Text,
@@ -86,7 +101,7 @@ actor {
       fileSize;
       originalLanguage = "";
       status = #pending;
-      voiceStyle;
+      voiceStyle = normalizeVoiceStyle(voiceStyle); // Use normalized voice style
       resultVideo = null;
     };
 

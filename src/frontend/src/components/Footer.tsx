@@ -1,4 +1,4 @@
-import { Heart } from 'lucide-react';
+import { Heart } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -6,8 +6,9 @@ export default function Footer() {
       <div className="container py-8">
         <div className="flex flex-col items-center justify-center gap-4 text-center">
           <p className="text-sm text-muted-foreground">
-            © 2025. Built with{' '}
-            <Heart className="inline h-4 w-4 fill-anime-accent text-anime-accent" /> using{' '}
+            © 2025. Built with{" "}
+            <Heart className="inline h-4 w-4 fill-anime-accent text-anime-accent" />{" "}
+            using{" "}
             <a
               href="https://caffeine.ai"
               target="_blank"

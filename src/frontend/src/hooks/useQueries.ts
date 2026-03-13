@@ -1,13 +1,13 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useActor } from './useActor';
-import type { VideoMetadata, VoiceStyle, ProcessingStatus } from '../backend';
-import { ExternalBlob } from '../backend';
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { ProcessingStatus, VideoMetadata, VoiceStyle } from "../backend";
+import type { ExternalBlob } from "../backend";
+import { useActor } from "./useActor";
 
 export function useListVideos() {
   const { actor, isFetching } = useActor();
 
   return useQuery<VideoMetadata[]>({
-    queryKey: ['videos'],
+    queryKey: ["videos"],
     queryFn: async () => {
       if (!actor) return [];
       return actor.listVideos();
@@ -20,7 +20,7 @@ export function useVideoMetadata(videoId: string | null) {
   const { actor, isFetching } = useActor();
 
   return useQuery<VideoMetadata | null>({
-    queryKey: ['video', videoId],
+    queryKey: ["video", videoId],
     queryFn: async () => {
       if (!actor || !videoId) return null;
       return actor.getVideoMetadata(videoId);
@@ -45,11 +45,11 @@ export function useUploadVideo() {
       blob: ExternalBlob;
       voiceStyle: VoiceStyle;
     }) => {
-      if (!actor) throw new Error('Actor not initialized');
+      if (!actor) throw new Error("Actor not initialized");
       return actor.uploadVideo(fileName, fileSize, blob, voiceStyle);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['videos'] });
+      queryClient.invalidateQueries({ queryKey: ["videos"] });
     },
   });
 }
@@ -60,11 +60,11 @@ export function useDeleteVideo() {
 
   return useMutation({
     mutationFn: async (videoId: string) => {
-      if (!actor) throw new Error('Actor not initialized');
+      if (!actor) throw new Error("Actor not initialized");
       return actor.deleteVideo(videoId);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['videos'] });
+      queryClient.invalidateQueries({ queryKey: ["videos"] });
     },
   });
 }
@@ -85,12 +85,17 @@ export function useUpdateProcessingStatus() {
       language: string | null;
       resultBlob: ExternalBlob | null;
     }) => {
-      if (!actor) throw new Error('Actor not initialized');
-      return actor.updateProcessingStatus(videoId, status, language, resultBlob);
+      if (!actor) throw new Error("Actor not initialized");
+      return actor.updateProcessingStatus(
+        videoId,
+        status,
+        language,
+        resultBlob,
+      );
     },
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['videos'] });
-      queryClient.invalidateQueries({ queryKey: ['video', variables.videoId] });
+      queryClient.invalidateQueries({ queryKey: ["videos"] });
+      queryClient.invalidateQueries({ queryKey: ["video", variables.videoId] });
     },
   });
 }

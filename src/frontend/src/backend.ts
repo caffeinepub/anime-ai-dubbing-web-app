@@ -95,7 +95,7 @@ export interface _CaffeineStorageRefillInformation {
 }
 export interface VoiceStyle {
     accent: Accent;
-    gender: Gender;
+    gender?: Gender;
     characteristics: VoiceCharacteristic;
 }
 export interface _CaffeineStorageCreateCertificateResult {
@@ -299,55 +299,55 @@ export class Backend implements backendInterface {
         if (this.processError) {
             try {
                 const result = await this.actor.listVideos();
-                return from_candid_vec_n22(this._uploadFile, this._downloadFile, result);
+                return from_candid_vec_n23(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.listVideos();
-            return from_candid_vec_n22(this._uploadFile, this._downloadFile, result);
+            return from_candid_vec_n23(this._uploadFile, this._downloadFile, result);
         }
     }
     async listVideosByStatus(arg0: ProcessingStatus): Promise<Array<VideoMetadata>> {
         if (this.processError) {
             try {
-                const result = await this.actor.listVideosByStatus(to_candid_ProcessingStatus_n23(this._uploadFile, this._downloadFile, arg0));
-                return from_candid_vec_n22(this._uploadFile, this._downloadFile, result);
+                const result = await this.actor.listVideosByStatus(to_candid_ProcessingStatus_n24(this._uploadFile, this._downloadFile, arg0));
+                return from_candid_vec_n23(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.listVideosByStatus(to_candid_ProcessingStatus_n23(this._uploadFile, this._downloadFile, arg0));
-            return from_candid_vec_n22(this._uploadFile, this._downloadFile, result);
+            const result = await this.actor.listVideosByStatus(to_candid_ProcessingStatus_n24(this._uploadFile, this._downloadFile, arg0));
+            return from_candid_vec_n23(this._uploadFile, this._downloadFile, result);
         }
     }
     async updateProcessingStatus(arg0: string, arg1: ProcessingStatus, arg2: string | null, arg3: ExternalBlob | null): Promise<void> {
         if (this.processError) {
             try {
-                const result = await this.actor.updateProcessingStatus(arg0, to_candid_ProcessingStatus_n23(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n25(this._uploadFile, this._downloadFile, arg2), await to_candid_opt_n26(this._uploadFile, this._downloadFile, arg3));
+                const result = await this.actor.updateProcessingStatus(arg0, to_candid_ProcessingStatus_n24(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n26(this._uploadFile, this._downloadFile, arg2), await to_candid_opt_n27(this._uploadFile, this._downloadFile, arg3));
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.updateProcessingStatus(arg0, to_candid_ProcessingStatus_n23(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n25(this._uploadFile, this._downloadFile, arg2), await to_candid_opt_n26(this._uploadFile, this._downloadFile, arg3));
+            const result = await this.actor.updateProcessingStatus(arg0, to_candid_ProcessingStatus_n24(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n26(this._uploadFile, this._downloadFile, arg2), await to_candid_opt_n27(this._uploadFile, this._downloadFile, arg3));
             return result;
         }
     }
     async uploadVideo(arg0: string, arg1: bigint, arg2: ExternalBlob, arg3: VoiceStyle): Promise<string> {
         if (this.processError) {
             try {
-                const result = await this.actor.uploadVideo(arg0, arg1, await to_candid_ExternalBlob_n27(this._uploadFile, this._downloadFile, arg2), to_candid_VoiceStyle_n28(this._uploadFile, this._downloadFile, arg3));
+                const result = await this.actor.uploadVideo(arg0, arg1, await to_candid_ExternalBlob_n28(this._uploadFile, this._downloadFile, arg2), to_candid_VoiceStyle_n29(this._uploadFile, this._downloadFile, arg3));
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.uploadVideo(arg0, arg1, await to_candid_ExternalBlob_n27(this._uploadFile, this._downloadFile, arg2), to_candid_VoiceStyle_n28(this._uploadFile, this._downloadFile, arg3));
+            const result = await this.actor.uploadVideo(arg0, arg1, await to_candid_ExternalBlob_n28(this._uploadFile, this._downloadFile, arg2), to_candid_VoiceStyle_n29(this._uploadFile, this._downloadFile, arg3));
             return result;
         }
     }
@@ -358,8 +358,8 @@ function from_candid_Accent_n16(_uploadFile: (file: ExternalBlob) => Promise<Uin
 async function from_candid_ExternalBlob_n11(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ExternalBlob): Promise<ExternalBlob> {
     return await _downloadFile(value);
 }
-function from_candid_Gender_n18(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Gender): Gender {
-    return from_candid_variant_n19(_uploadFile, _downloadFile, value);
+function from_candid_Gender_n19(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Gender): Gender {
+    return from_candid_variant_n20(_uploadFile, _downloadFile, value);
 }
 function from_candid_ProcessingStatus_n8(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ProcessingStatus): ProcessingStatus {
     return from_candid_variant_n9(_uploadFile, _downloadFile, value);
@@ -367,8 +367,8 @@ function from_candid_ProcessingStatus_n8(_uploadFile: (file: ExternalBlob) => Pr
 async function from_candid_VideoMetadata_n12(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _VideoMetadata): Promise<VideoMetadata> {
     return await from_candid_record_n13(_uploadFile, _downloadFile, value);
 }
-function from_candid_VoiceCharacteristic_n20(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _VoiceCharacteristic): VoiceCharacteristic {
-    return from_candid_variant_n21(_uploadFile, _downloadFile, value);
+function from_candid_VoiceCharacteristic_n21(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _VoiceCharacteristic): VoiceCharacteristic {
+    return from_candid_variant_n22(_uploadFile, _downloadFile, value);
 }
 function from_candid_VoiceStyle_n14(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _VoiceStyle): VoiceStyle {
     return from_candid_record_n15(_uploadFile, _downloadFile, value);
@@ -378,6 +378,9 @@ function from_candid__CaffeineStorageRefillResult_n4(_uploadFile: (file: Externa
 }
 async function from_candid_opt_n10(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_ExternalBlob]): Promise<ExternalBlob | null> {
     return value.length === 0 ? null : await from_candid_ExternalBlob_n11(_uploadFile, _downloadFile, value[0]);
+}
+function from_candid_opt_n18(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Gender]): Gender | null {
+    return value.length === 0 ? null : from_candid_Gender_n19(_uploadFile, _downloadFile, value[0]);
 }
 function from_candid_opt_n6(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [boolean]): boolean | null {
     return value.length === 0 ? null : value[0];
@@ -417,17 +420,17 @@ async function from_candid_record_n13(_uploadFile: (file: ExternalBlob) => Promi
 }
 function from_candid_record_n15(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     accent: _Accent;
-    gender: _Gender;
+    gender: [] | [_Gender];
     characteristics: _VoiceCharacteristic;
 }): {
     accent: Accent;
-    gender: Gender;
+    gender?: Gender;
     characteristics: VoiceCharacteristic;
 } {
     return {
         accent: from_candid_Accent_n16(_uploadFile, _downloadFile, value.accent),
-        gender: from_candid_Gender_n18(_uploadFile, _downloadFile, value.gender),
-        characteristics: from_candid_VoiceCharacteristic_n20(_uploadFile, _downloadFile, value.characteristics)
+        gender: record_opt_to_undefined(from_candid_opt_n18(_uploadFile, _downloadFile, value.gender)),
+        characteristics: from_candid_VoiceCharacteristic_n21(_uploadFile, _downloadFile, value.characteristics)
     };
 }
 function from_candid_record_n5(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
@@ -451,14 +454,14 @@ function from_candid_variant_n17(_uploadFile: (file: ExternalBlob) => Promise<Ui
 }): Accent {
     return "british" in value ? Accent.british : "american" in value ? Accent.american : "neutral" in value ? Accent.neutral : value;
 }
-function from_candid_variant_n19(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_variant_n20(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     female: null;
 } | {
     male: null;
 }): Gender {
     return "female" in value ? Gender.female : "male" in value ? Gender.male : value;
 }
-function from_candid_variant_n21(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_variant_n22(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     deep: null;
 } | {
     soft: null;
@@ -478,26 +481,26 @@ function from_candid_variant_n9(_uploadFile: (file: ExternalBlob) => Promise<Uin
 }): ProcessingStatus {
     return "pending" in value ? ProcessingStatus.pending : "completed" in value ? ProcessingStatus.completed : "processing" in value ? ProcessingStatus.processing : "failed" in value ? ProcessingStatus.failed : value;
 }
-async function from_candid_vec_n22(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_VideoMetadata>): Promise<Array<VideoMetadata>> {
+async function from_candid_vec_n23(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_VideoMetadata>): Promise<Array<VideoMetadata>> {
     return await Promise.all(value.map(async (x)=>await from_candid_VideoMetadata_n12(_uploadFile, _downloadFile, x)));
 }
-function to_candid_Accent_n30(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Accent): _Accent {
-    return to_candid_variant_n31(_uploadFile, _downloadFile, value);
+function to_candid_Accent_n31(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Accent): _Accent {
+    return to_candid_variant_n32(_uploadFile, _downloadFile, value);
 }
-async function to_candid_ExternalBlob_n27(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ExternalBlob): Promise<_ExternalBlob> {
+async function to_candid_ExternalBlob_n28(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ExternalBlob): Promise<_ExternalBlob> {
     return await _uploadFile(value);
 }
-function to_candid_Gender_n32(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Gender): _Gender {
-    return to_candid_variant_n33(_uploadFile, _downloadFile, value);
+function to_candid_Gender_n33(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Gender): _Gender {
+    return to_candid_variant_n34(_uploadFile, _downloadFile, value);
 }
-function to_candid_ProcessingStatus_n23(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ProcessingStatus): _ProcessingStatus {
-    return to_candid_variant_n24(_uploadFile, _downloadFile, value);
+function to_candid_ProcessingStatus_n24(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ProcessingStatus): _ProcessingStatus {
+    return to_candid_variant_n25(_uploadFile, _downloadFile, value);
 }
-function to_candid_VoiceCharacteristic_n34(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: VoiceCharacteristic): _VoiceCharacteristic {
-    return to_candid_variant_n35(_uploadFile, _downloadFile, value);
+function to_candid_VoiceCharacteristic_n35(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: VoiceCharacteristic): _VoiceCharacteristic {
+    return to_candid_variant_n36(_uploadFile, _downloadFile, value);
 }
-function to_candid_VoiceStyle_n28(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: VoiceStyle): _VoiceStyle {
-    return to_candid_record_n29(_uploadFile, _downloadFile, value);
+function to_candid_VoiceStyle_n29(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: VoiceStyle): _VoiceStyle {
+    return to_candid_record_n30(_uploadFile, _downloadFile, value);
 }
 function to_candid__CaffeineStorageRefillInformation_n2(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CaffeineStorageRefillInformation): __CaffeineStorageRefillInformation {
     return to_candid_record_n3(_uploadFile, _downloadFile, value);
@@ -505,26 +508,11 @@ function to_candid__CaffeineStorageRefillInformation_n2(_uploadFile: (file: Exte
 function to_candid_opt_n1(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CaffeineStorageRefillInformation | null): [] | [__CaffeineStorageRefillInformation] {
     return value === null ? candid_none() : candid_some(to_candid__CaffeineStorageRefillInformation_n2(_uploadFile, _downloadFile, value));
 }
-function to_candid_opt_n25(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: string | null): [] | [string] {
+function to_candid_opt_n26(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: string | null): [] | [string] {
     return value === null ? candid_none() : candid_some(value);
 }
-async function to_candid_opt_n26(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ExternalBlob | null): Promise<[] | [_ExternalBlob]> {
-    return value === null ? candid_none() : candid_some(await to_candid_ExternalBlob_n27(_uploadFile, _downloadFile, value));
-}
-function to_candid_record_n29(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    accent: Accent;
-    gender: Gender;
-    characteristics: VoiceCharacteristic;
-}): {
-    accent: _Accent;
-    gender: _Gender;
-    characteristics: _VoiceCharacteristic;
-} {
-    return {
-        accent: to_candid_Accent_n30(_uploadFile, _downloadFile, value.accent),
-        gender: to_candid_Gender_n32(_uploadFile, _downloadFile, value.gender),
-        characteristics: to_candid_VoiceCharacteristic_n34(_uploadFile, _downloadFile, value.characteristics)
-    };
+async function to_candid_opt_n27(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ExternalBlob | null): Promise<[] | [_ExternalBlob]> {
+    return value === null ? candid_none() : candid_some(await to_candid_ExternalBlob_n28(_uploadFile, _downloadFile, value));
 }
 function to_candid_record_n3(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     proposed_top_up_amount?: bigint;
@@ -535,7 +523,22 @@ function to_candid_record_n3(_uploadFile: (file: ExternalBlob) => Promise<Uint8A
         proposed_top_up_amount: value.proposed_top_up_amount ? candid_some(value.proposed_top_up_amount) : candid_none()
     };
 }
-function to_candid_variant_n24(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ProcessingStatus): {
+function to_candid_record_n30(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    accent: Accent;
+    gender?: Gender;
+    characteristics: VoiceCharacteristic;
+}): {
+    accent: _Accent;
+    gender: [] | [_Gender];
+    characteristics: _VoiceCharacteristic;
+} {
+    return {
+        accent: to_candid_Accent_n31(_uploadFile, _downloadFile, value.accent),
+        gender: value.gender ? candid_some(to_candid_Gender_n33(_uploadFile, _downloadFile, value.gender)) : candid_none(),
+        characteristics: to_candid_VoiceCharacteristic_n35(_uploadFile, _downloadFile, value.characteristics)
+    };
+}
+function to_candid_variant_n25(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ProcessingStatus): {
     pending: null;
 } | {
     completed: null;
@@ -554,7 +557,7 @@ function to_candid_variant_n24(_uploadFile: (file: ExternalBlob) => Promise<Uint
         failed: null
     } : value;
 }
-function to_candid_variant_n31(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Accent): {
+function to_candid_variant_n32(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Accent): {
     british: null;
 } | {
     american: null;
@@ -569,7 +572,7 @@ function to_candid_variant_n31(_uploadFile: (file: ExternalBlob) => Promise<Uint
         neutral: null
     } : value;
 }
-function to_candid_variant_n33(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Gender): {
+function to_candid_variant_n34(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Gender): {
     female: null;
 } | {
     male: null;
@@ -580,7 +583,7 @@ function to_candid_variant_n33(_uploadFile: (file: ExternalBlob) => Promise<Uint
         male: null
     } : value;
 }
-function to_candid_variant_n35(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: VoiceCharacteristic): {
+function to_candid_variant_n36(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: VoiceCharacteristic): {
     deep: null;
 } | {
     soft: null;

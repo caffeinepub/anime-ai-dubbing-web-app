@@ -36,7 +36,7 @@ export type VoiceCharacteristic = { 'deep' : null } |
   { 'neutral' : null };
 export interface VoiceStyle {
   'accent' : Accent,
-  'gender' : Gender,
+  'gender' : [] | [Gender],
   'characteristics' : VoiceCharacteristic,
 }
 export interface _CaffeineStorageCreateCertificateResult {

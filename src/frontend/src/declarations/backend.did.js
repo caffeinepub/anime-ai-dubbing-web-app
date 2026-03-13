@@ -39,7 +39,7 @@ export const VoiceCharacteristic = IDL.Variant({
 });
 export const VoiceStyle = IDL.Record({
   'accent' : Accent,
-  'gender' : Gender,
+  'gender' : IDL.Opt(Gender),
   'characteristics' : VoiceCharacteristic,
 });
 export const Time = IDL.Int;
@@ -137,7 +137,7 @@ export const idlFactory = ({ IDL }) => {
   });
   const VoiceStyle = IDL.Record({
     'accent' : Accent,
-    'gender' : Gender,
+    'gender' : IDL.Opt(Gender),
     'characteristics' : VoiceCharacteristic,
   });
   const Time = IDL.Int;

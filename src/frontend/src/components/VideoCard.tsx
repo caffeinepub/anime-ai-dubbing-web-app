@@ -1,19 +1,3 @@
-import { useState } from 'react';
-import {
-  Download,
-  Trash2,
-  Loader2,
-  CheckCircle2,
-  XCircle,
-  Clock,
-  FileVideo,
-  User,
-  Volume2,
-  Mic2,
-} from 'lucide-react';
-import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,11 +8,32 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { toast } from 'sonner';
-import { useDeleteVideo } from '../hooks/useQueries';
-import { ProcessingStatus } from '../backend';
-import type { VideoMetadata } from '../backend';
+} from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/ui/card";
+import {
+  CheckCircle2,
+  Clock,
+  Download,
+  FileVideo,
+  Loader2,
+  Mic2,
+  Trash2,
+  User,
+  Volume2,
+  XCircle,
+} from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import { ProcessingStatus } from "../backend";
+import type { VideoMetadata } from "../backend";
+import { useDeleteVideo } from "../hooks/useQueries";
 
 interface VideoCardProps {
   video: VideoMetadata;
@@ -42,10 +47,10 @@ export default function VideoCard({ video }: VideoCardProps) {
     setIsDeleting(true);
     try {
       await deleteMutation.mutateAsync(video.id);
-      toast.success('Video deleted successfully');
+      toast.success("Video deleted successfully");
     } catch (error) {
-      console.error('Delete error:', error);
-      toast.error('Failed to delete video');
+      console.error("Delete error:", error);
+      toast.error("Failed to delete video");
     } finally {
       setIsDeleting(false);
     }
@@ -54,13 +59,13 @@ export default function VideoCard({ video }: VideoCardProps) {
   const handleDownload = () => {
     if (video.resultVideo) {
       const url = video.resultVideo.getDirectURL();
-      const link = document.createElement('a');
+      const link = document.createElement("a");
       link.href = url;
       link.download = `dubbed_${video.fileName}`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      toast.success('Download started');
+      toast.success("Download started");
     }
   };
 
@@ -71,10 +76,10 @@ export default function VideoCard({ video }: VideoCardProps) {
 
   const formatDate = (time: bigint) => {
     const date = new Date(Number(time) / 1000000);
-    return date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
     });
   };
 
@@ -93,22 +98,25 @@ export default function VideoCard({ video }: VideoCardProps) {
   };
 
   const getStatusBadge = () => {
-    const variants: Record<string, 'default' | 'secondary' | 'destructive' | 'outline'> = {
-      [ProcessingStatus.completed]: 'default',
-      [ProcessingStatus.processing]: 'secondary',
-      [ProcessingStatus.pending]: 'secondary',
-      [ProcessingStatus.failed]: 'destructive',
+    const variants: Record<
+      string,
+      "default" | "secondary" | "destructive" | "outline"
+    > = {
+      [ProcessingStatus.completed]: "default",
+      [ProcessingStatus.processing]: "secondary",
+      [ProcessingStatus.pending]: "secondary",
+      [ProcessingStatus.failed]: "destructive",
     };
 
     const statusLabels: Record<string, string> = {
-      [ProcessingStatus.completed]: 'Completed',
-      [ProcessingStatus.processing]: 'Processing',
-      [ProcessingStatus.pending]: 'Pending',
-      [ProcessingStatus.failed]: 'Failed',
+      [ProcessingStatus.completed]: "Completed",
+      [ProcessingStatus.processing]: "Processing",
+      [ProcessingStatus.pending]: "Pending",
+      [ProcessingStatus.failed]: "Failed",
     };
 
     return (
-      <Badge variant={variants[video.status] || 'outline'} className="gap-1">
+      <Badge variant={variants[video.status] || "outline"} className="gap-1">
         {getStatusIcon()}
         {statusLabels[video.status] || video.status}
       </Badge>
@@ -127,7 +135,9 @@ export default function VideoCard({ video }: VideoCardProps) {
               <h3 className="truncate font-semibold" title={video.fileName}>
                 {video.fileName}
               </h3>
-              <p className="text-xs text-muted-foreground">{formatDate(video.uploadTime)}</p>
+              <p className="text-xs text-muted-foreground">
+                {formatDate(video.uploadTime)}
+              </p>
             </div>
           </div>
         </div>
@@ -138,7 +148,9 @@ export default function VideoCard({ video }: VideoCardProps) {
         <div className="space-y-2 text-sm">
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">File Size</span>
-            <span className="font-medium">{formatFileSize(video.fileSize)}</span>
+            <span className="font-medium">
+              {formatFileSize(video.fileSize)}
+            </span>
           </div>
           {video.originalLanguage && (
             <div className="flex items-center justify-between">
@@ -149,7 +161,9 @@ export default function VideoCard({ video }: VideoCardProps) {
         </div>
 
         <div className="space-y-2 rounded-lg border border-border/50 bg-muted/30 p-3">
-          <p className="text-xs font-medium text-muted-foreground">Voice Style</p>
+          <p className="text-xs font-medium text-muted-foreground">
+            Voice Style
+          </p>
           <div className="flex flex-wrap gap-2">
             <Badge variant="outline" className="gap-1">
               <User className="h-3 w-3" />
@@ -184,7 +198,9 @@ export default function VideoCard({ video }: VideoCardProps) {
             <Button
               variant="outline"
               size="sm"
-              className={video.status === ProcessingStatus.completed ? '' : 'flex-1'}
+              className={
+                video.status === ProcessingStatus.completed ? "" : "flex-1"
+              }
               disabled={isDeleting}
             >
               {isDeleting ? (
@@ -201,12 +217,16 @@ export default function VideoCard({ video }: VideoCardProps) {
             <AlertDialogHeader>
               <AlertDialogTitle>Delete Video</AlertDialogTitle>
               <AlertDialogDescription>
-                Are you sure you want to delete "{video.fileName}"? This action cannot be undone.
+                Are you sure you want to delete "{video.fileName}"? This action
+                cannot be undone.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+              <AlertDialogAction
+                onClick={handleDelete}
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              >
                 Delete
               </AlertDialogAction>
             </AlertDialogFooter>

@@ -1,4 +1,4 @@
-import { Wand2, Languages, Mic2, Download } from 'lucide-react';
+import { Download, Languages, Mic2, Wand2 } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -10,17 +10,19 @@ export default function Hero() {
             <Wand2 className="h-4 w-4" />
             AI-Powered Dubbing Technology
           </div>
-          
+
           <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
             Transform Anime Clips with
             <span className="bg-gradient-to-r from-anime-primary to-anime-secondary bg-clip-text text-transparent">
-              {' '}AI English Dubbing
+              {" "}
+              AI English Dubbing
             </span>
           </h1>
-          
+
           <p className="mb-12 text-lg text-muted-foreground md:text-xl">
-            Upload your favorite anime scenes in any language and let our AI create natural English voiceovers
-            with perfect timing and customizable voice styles.
+            Upload your favorite anime scenes in any language and let our AI
+            create natural English voiceovers with perfect timing and
+            customizable voice styles.
           </p>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

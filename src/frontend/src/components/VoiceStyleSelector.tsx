@@ -1,16 +1,39 @@
-import { Mic2, User, Volume2 } from 'lucide-react';
-import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Card } from '@/components/ui/card';
-import { Gender, VoiceCharacteristic, Accent } from '../backend';
-import type { VoiceStyle } from '../backend';
+import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Mic2, User, Volume2 } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Accent, Gender, VoiceCharacteristic } from "../backend";
+import type { VoiceStyle } from "../backend";
 
 interface VoiceStyleSelectorProps {
   voiceStyle: VoiceStyle;
   onChange: (style: VoiceStyle) => void;
 }
 
-export default function VoiceStyleSelector({ voiceStyle, onChange }: VoiceStyleSelectorProps) {
+export default function VoiceStyleSelector({
+  voiceStyle,
+  onChange,
+}: VoiceStyleSelectorProps) {
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  const voiceStyleRef = useRef(voiceStyle);
+  voiceStyleRef.current = voiceStyle;
+
+  const gender = voiceStyle.gender;
+  const characteristics = voiceStyle.characteristics;
+
+  useEffect(() => {
+    if (gender === Gender.female || gender === Gender.male) {
+      if (characteristics !== VoiceCharacteristic.neutral) {
+        onChangeRef.current({
+          ...voiceStyleRef.current,
+          characteristics: VoiceCharacteristic.neutral,
+        });
+      }
+    }
+  }, [gender, characteristics]);
+
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-2">
@@ -19,7 +42,6 @@ export default function VoiceStyleSelector({ voiceStyle, onChange }: VoiceStyleS
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
-        {/* Gender Selection */}
         <Card className="p-4">
           <div className="mb-3 flex items-center gap-2">
             <User className="h-4 w-4 text-muted-foreground" />
@@ -46,7 +68,6 @@ export default function VoiceStyleSelector({ voiceStyle, onChange }: VoiceStyleS
           </RadioGroup>
         </Card>
 
-        {/* Voice Characteristic */}
         <Card className="p-4">
           <div className="mb-3 flex items-center gap-2">
             <Volume2 className="h-4 w-4 text-muted-foreground" />
@@ -55,7 +76,10 @@ export default function VoiceStyleSelector({ voiceStyle, onChange }: VoiceStyleS
           <RadioGroup
             value={voiceStyle.characteristics}
             onValueChange={(value) =>
-              onChange({ ...voiceStyle, characteristics: value as VoiceCharacteristic })
+              onChange({
+                ...voiceStyle,
+                characteristics: value as VoiceCharacteristic,
+              })
             }
           >
             <div className="flex items-center space-x-2">
@@ -65,8 +89,14 @@ export default function VoiceStyleSelector({ voiceStyle, onChange }: VoiceStyleS
               </Label>
             </div>
             <div className="flex items-center space-x-2">
-              <RadioGroupItem value={VoiceCharacteristic.neutral} id="neutral-char" />
-              <Label htmlFor="neutral-char" className="cursor-pointer font-normal">
+              <RadioGroupItem
+                value={VoiceCharacteristic.neutral}
+                id="neutral-char"
+              />
+              <Label
+                htmlFor="neutral-char"
+                className="cursor-pointer font-normal"
+              >
                 Neutral
               </Label>
             </div>
@@ -79,7 +109,6 @@ export default function VoiceStyleSelector({ voiceStyle, onChange }: VoiceStyleS
           </RadioGroup>
         </Card>
 
-        {/* Accent Selection */}
         <Card className="p-4">
           <div className="mb-3 flex items-center gap-2">
             <Mic2 className="h-4 w-4 text-muted-foreground" />
@@ -93,7 +122,10 @@ export default function VoiceStyleSelector({ voiceStyle, onChange }: VoiceStyleS
           >
             <div className="flex items-center space-x-2">
               <RadioGroupItem value={Accent.neutral} id="neutral-accent" />
-              <Label htmlFor="neutral-accent" className="cursor-pointer font-normal">
+              <Label
+                htmlFor="neutral-accent"
+                className="cursor-pointer font-normal"
+              >
                 Neutral
               </Label>
             </div>

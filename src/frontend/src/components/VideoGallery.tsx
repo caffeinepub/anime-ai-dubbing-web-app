@@ -1,9 +1,9 @@
-import { useListVideos } from '../hooks/useQueries';
-import { Loader2, Film } from 'lucide-react';
-import VideoCard from './VideoCard';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ProcessingStatus } from '../backend';
-import type { VideoMetadata } from '../backend';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Film, Loader2 } from "lucide-react";
+import { ProcessingStatus } from "../backend";
+import type { VideoMetadata } from "../backend";
+import { useListVideos } from "../hooks/useQueries";
+import VideoCard from "./VideoCard";
 
 export default function VideoGallery() {
   const { data: videos, isLoading } = useListVideos();
@@ -53,9 +53,7 @@ export default function VideoGallery() {
 
       <Tabs defaultValue="all" className="w-full">
         <TabsList className="mb-6">
-          <TabsTrigger value="all">
-            All ({videos.length})
-          </TabsTrigger>
+          <TabsTrigger value="all">All ({videos.length})</TabsTrigger>
           <TabsTrigger value="completed">
             Completed ({completedVideos.length})
           </TabsTrigger>

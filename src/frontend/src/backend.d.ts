@@ -17,7 +17,7 @@ export class ExternalBlob {
 export type Time = bigint;
 export interface VoiceStyle {
     accent: Accent;
-    gender: Gender;
+    gender?: Gender;
     characteristics: VoiceCharacteristic;
 }
 export interface VideoMetadata {
